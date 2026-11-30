@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Makers &amp; Co — Fabricación Digital en Villa Gesell</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF8F5;-webkit-font-smoothing:antialiased}
+a{color:#161616}a:hover{color:#B33E0E}
+h1,h2,h3,p,ul{margin:0}
+.zoom{overflow:hidden}
+.zoom img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover img{transform:scale(1.04)}
+.pill{transition:background-color .2s, color .2s, border-color .2s}
+.pill-dark:hover{background:#B33E0E !important;color:#fff !important}
+.pill-line:hover{background:#161616 !important;color:#fff !important}
+.pill-light:hover{background:#E8541C !important;color:#161616 !important}
+.field:focus{outline:none;border-color:#E8541C !important;box-shadow:0 0 0 3px rgba(232,84,28,.18)}
+.navlink{text-decoration:none}
+.navlink:hover{color:#B33E0E}
+/* --- movimiento --- */
+@keyframes drift{to{background-position:28px 28px}}
+@keyframes draw{0%{stroke-dashoffset:2400}100%{stroke-dashoffset:0}}
+@keyframes travel{to{stroke-dashoffset:-2690}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+@keyframes printIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes nozzle{from{bottom:0}to{bottom:100%}}
+@keyframes nozzleFade{0%,92%{opacity:1}100%{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 56px}to{opacity:1;translate:0 0}}
+@keyframes pop{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes para{from{translate:0 -6%}to{translate:0 6%}}
+@keyframes gridMove{to{background-position:56px 56px,56px 56px}}
+@keyframes blinkDot{50%{opacity:.3}}
+.bed{position:absolute;inset:0;background-image:radial-gradient(rgba(22,22,22,.14) 1px,transparent 1.5px);background-size:28px 28px;animation:drift 5s linear infinite;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+.cut-draw{stroke-dasharray:2400;animation:draw 10s ease-in-out infinite alternate}
+.cut-beam{stroke-dasharray:70 2620;animation:travel 6s linear infinite;filter:drop-shadow(0 0 6px #E8541C)}
+.glow-layer{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px circle at var(--mx,72%) var(--my,35%),rgba(232,84,28,.15),transparent 60%)}
+.printin img{animation:printIn 2.6s cubic-bezier(.6,.1,.3,1) .2s both}
+.nozzle{position:absolute;z-index:2;left:-4%;right:-4%;height:3px;background:#E8541C;box-shadow:0 0 18px 4px rgba(232,84,28,.55);pointer-events:none;animation:nozzle 2.6s cubic-bezier(.6,.1,.3,1) .2s both,nozzleFade 2.9s .2s both}
+.zoom{position:relative}
+.zoom img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s}
+.zoom:hover img{transform:scale(1.06);filter:saturate(1.15) contrast(1.04)}
+.zoom{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s cubic-bezier(.2,.7,.2,1)}
+.zoom:hover{transform:translateY(-6px);box-shadow:0 26px 50px -12px rgba(22,22,22,.28)}
+.zoom:hover img{transform:scale(1.07);filter:brightness(1.05) saturate(1.1)}
+/* logo de fondo: se dibuja solo, se mantiene, se desvanece y vuelve a empezar (16s) */
+@keyframes lg1{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes lg2{0%,10%{stroke-dashoffset:1;opacity:1}25%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes lg3{0%,20%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes lg4{0%,32%{stroke-dashoffset:1;opacity:1}58%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes lg5{0%,48%{stroke-dashoffset:1;opacity:1}70%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes lg6{0%,62%{stroke-dashoffset:1;opacity:1}80%{stroke-dashoffset:0}88%{stroke-dashoffset:0;opacity:1}96%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.logo-bg path{stroke-dasharray:1;stroke-dashoffset:1;animation-duration:16s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.logo-bg .l1{animation-name:lg1}.logo-bg .l2{animation-name:lg2}.logo-bg .l3{animation-name:lg3}.logo-bg .l4{animation-name:lg4}.logo-bg .l5{animation-name:lg5}.logo-bg .l6{animation-name:lg6}
+.ticker{animation:marquee 30s linear infinite}
+.ticker:hover{animation-play-state:paused}
+.live{animation:blinkDot 1.4s ease-in-out infinite}
+.floaty{animation:floaty 16s ease-in-out infinite}
+.webgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,138,91,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,138,91,.08) 1px,transparent 1px);background-size:56px 56px;animation:gridMove 9s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 20%,#000 10%,transparent 70%)}
+.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .35s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(22,22,22,.10);background:#FFFFFF !important}
+.lift svg{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.lift:hover svg{transform:rotate(-10deg) scale(1.18)}
+.lift-dark{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.lift-dark:hover{transform:translateY(-6px);border-color:rgba(255,138,91,.6) !important;box-shadow:0 20px 50px rgba(232,84,28,.18)}
+.idx{position:relative;isolation:isolate;transition:color .3s}
+.idx::before{content:"";position:absolute;inset:0;z-index:-1;background:#161616;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.idx:hover{color:#FFFFFF}
+.idx:hover::before{transform:scaleX(1)}
+.idx:hover span:first-child{color:#FF8A5B !important}
+.shot .zoom{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.shot:hover .zoom{transform:rotate(-1.5deg) translateY(-4px);box-shadow:0 18px 36px rgba(22,22,22,.16)}
+.shot figcaption span{transition:transform .3s,color .3s}
+.shot:hover figcaption span:last-child{transform:translateX(6px)}
+@supports (animation-timeline: view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+  .reveal-up{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  .stat{animation:pop linear both;animation-timeline:view();animation-range:entry 10% cover 32%}
+  .para img{scale:1.14;animation:para linear both;animation-timeline:view()}
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+
+<div style="position: relative; isolation: isolate; background: #FAF8F5; color: #161616; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+  <!-- Logo de fondo que se dibuja con el scroll -->
+  <svg class="logo-bg" aria-hidden="true" viewBox="0 0 541 524" style="position: fixed; z-index: -1; right: -6vw; top: 50%; width: min(78vw, 920px); height: auto; transform: translateY(-46%); opacity: 0.2; pointer-events: none">
+    <defs>
+      <linearGradient id="mkGrad" x1="0" y1="0" x2="1" y2="0.3">
+        <stop offset="0" stop-color="#E1463A"></stop>
+        <stop offset="1" stop-color="#F39A1E"></stop>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#mkGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="l1" pathLength="1" d="M232 26 L80 112 Q62 122 62 142 L62 378 Q62 398 80 408 L252 504 Q270 514 288 504 L460 408 Q478 398 478 378 L478 142 Q478 122 460 112 L308 26"></path>
+      <path class="l2" pathLength="1" d="M232 22 L232 78 L306 78 L306 22 Z M246 78 L246 100 L292 100 L292 78 M250 100 L269 132 L288 100"></path>
+      <path class="l3" pathLength="1" d="M62 130 L108 160 L108 215 M108 160 L178 118 M150 186 L175 200 L175 240 M175 200 L230 168 M478 130 L432 160 L432 215 M432 160 L362 118 M392 186 L362 200 L362 240 M362 200 L312 170"></path>
+      <path class="l4" pathLength="1" d="M15 357 C70 352 110 300 140 268 C152 256 165 258 178 272 C192 288 205 292 222 270 C238 240 250 178 268 172 C286 168 300 215 322 245 C345 275 362 292 382 300 M330 272 C350 250 362 236 380 236 C412 236 440 300 470 330 C490 348 505 355 525 357 M70 356 C135 346 175 318 205 280"></path>
+      <path class="l5" pathLength="1" d="M268 172 C250 190 262 214 276 230 C292 248 282 272 262 263 C246 256 238 242 230 256 M110 357 C200 355 262 340 302 314 C330 296 346 291 362 300 C382 312 398 330 432 340 C458 348 472 362 455 371 C430 382 300 390 268 380 C246 372 256 359 286 362"></path>
+      <path class="l6" pathLength="1" d="M75 396 C140 381 210 383 270 393 C330 403 400 401 466 396 M100 412 L270 432 L440 412 M270 432 L270 505"></path>
+    </g>
+  </svg>
+  <div class="progress" aria-hidden="true" style="position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: {{accent}}; transform-origin: 0 50%; transform: scaleX(0)"></div>
+
+  <!-- Barra superior -->
+  <div style="border-bottom: 1px solid #E6E1D9">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 8px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #5E5E5E">
+      <span>Villa Gesell, Buenos Aires, Argentina · Lun–Sáb 9–19h</span>
+      <span style="display: flex; gap: 20px"><a href="https://wa.me/541155658622" style="color: #5E5E5E; text-decoration: none">+54 11 5565-8622</a><a href="https://instagram.com/makersvg" style="color: #5E5E5E; text-decoration: none">@makersvg</a></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position: sticky; top: 0; z-index: 10; background: rgba(250, 248, 245, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #E6E1D9">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="#hero" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #161616">
+        <img src="./assets/853d445e5e2eba75171bf05289b2f741.png" alt="Makers &amp; Co – Villa Gesell" style="width: 40px; height: 40px; object-fit: contain">
+        <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-weight: 700; font-size: 16px; letter-spacing: -0.2px">Makers <span style="color: #E8541C">&amp;</span> Co.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: #5E5E5E">VILLA GESELL</span></span>
+      </a>
+      <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px; font-weight: 500">
+        <a class="navlink" href="#hero">Home</a>
+        <a class="navlink" href="#nosotros">Empresa</a>
+        <a class="navlink" href="#servicios">Servicios</a>
+        <a class="navlink" href="#galeria">Galería</a>
+        <a class="navlink" href="#contacto">Contacto</a>
+      </nav>
+      <a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #161616; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" onMouseMove="{{ glow }}" style="position: relative; overflow: hidden">
+    <div class="bed" aria-hidden="true"></div>
+    <div class="glow-layer" aria-hidden="true"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 48px) 0">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <span style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #B33E0E"><span class="live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E8541C"></span>VILLA GESELL · EST. 2022</span>
+        <h1 style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(64px, 10vw, 148px); line-height: 0.88; letter-spacing: -1px; text-transform: uppercase">Fabricación<br>Digital en<br><span style="color: {{accent}}">Villa Gesell</span></h1>
+        <p style="font-size: clamp(18px, 2vw, 22px); color: #3A3A3A; max-width: 520px">Makers &amp; Co — “Donde tus ideas cobran vida”</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none">Pedir presupuesto</a>
+          <a class="pill pill-line" href="#servicios" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #161616; color: #161616; font-weight: 600; text-decoration: none">Nuestros servicios</a>
+          <a href="#nosotros" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 12px; color: #161616; font-weight: 600">Conocenos →</a>
+        </div>
+      </div>
+      <figure class="zoom printin" style="flex: 1 1 380px; margin: 0; position: relative; border-radius: 20px; aspect-ratio: 4 / 5; max-height: 620px; background: #E9E7E3">
+        <span class="nozzle" aria-hidden="true"></span>
+        <img src="./assets/9af08dd99b53263698938613b104a02e.jpg" alt="Casco Senna impreso en 3D" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <figcaption style="position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.92)">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">IMPRESIÓN 3D · PLA+</span>
+          <span style="font-size: 14px; font-weight: 600">Casco Senna</span>
+        </figcaption>
+      </figure>
+    </div>
+    <!-- índice de servicios -->
+    <div style="margin-top: clamp(40px, 5vw, 64px); border-top: 1.5px solid #161616; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+      <a href="#s-3d" class="idx" style="display: flex; gap: 12px; align-items: baseline; padding: 20px 16px 20px 12px; text-decoration: none; border-bottom: 1px solid #E6E1D9"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B33E0E">01</span><span style="font-size: 18px; font-weight: 600">Impresión 3D</span></a>
+      <a href="#s-laser" class="idx" style="display: flex; gap: 12px; align-items: baseline; padding: 20px 16px 20px 12px; text-decoration: none; border-bottom: 1px solid #E6E1D9"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B33E0E">02</span><span style="font-size: 18px; font-weight: 600">Corte Láser</span></a>
+      <a href="#s-grafico" class="idx" style="display: flex; gap: 12px; align-items: baseline; padding: 20px 16px 20px 12px; text-decoration: none; border-bottom: 1px solid #E6E1D9"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B33E0E">03</span><span style="font-size: 18px; font-weight: 600">Diseño Gráfico</span></a>
+      <a href="#s-web" class="idx" style="display: flex; gap: 12px; align-items: baseline; padding: 20px 16px 20px 12px; text-decoration: none; border-bottom: 1px solid #E6E1D9"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B33E0E">04</span><span style="font-size: 18px; font-weight: 600">Diseño Web</span></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div aria-hidden="true" style="background: #161616; color: #F4F1EC; overflow: hidden; white-space: nowrap; margin-top: clamp(40px, 5vw, 64px)">
+    <div class="ticker" style="display: inline-flex; gap: 40px; padding: 16px 0; font-family: Anton, Impact, sans-serif; font-size: 22px; letter-spacing: 1px; text-transform: uppercase">
+      <span>Impresión 3D</span><span style="color: #E8541C">✦</span><span>Corte Láser</span><span style="color: #E8541C">✦</span><span>Grabado en MDF, acrílico y madera</span><span style="color: #E8541C">✦</span><span>Papelería &amp; Diseño Gráfico</span><span style="color: #E8541C">✦</span><span>Diseño Web</span><span style="color: #E8541C">✦</span><span>PLA+ biodegradable</span><span style="color: #E8541C">✦</span><span>Envíos a todo el país</span><span style="color: #E8541C">✦</span>
+      <span>Impresión 3D</span><span style="color: #E8541C">✦</span><span>Corte Láser</span><span style="color: #E8541C">✦</span><span>Grabado en MDF, acrílico y madera</span><span style="color: #E8541C">✦</span><span>Papelería &amp; Diseño Gráfico</span><span style="color: #E8541C">✦</span><span>Diseño Web</span><span style="color: #E8541C">✦</span><span>PLA+ biodegradable</span><span style="color: #E8541C">✦</span><span>Envíos a todo el país</span><span style="color: #E8541C">✦</span>
+    </div>
+  </div>
+
+  <!-- Cifras -->
+  <section aria-label="Makers &amp; Co en números" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px)">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+      <div class="stat" style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: {{accent}}">+5.000</span><span style="font-size: 14px; color: #5E5E5E">Diseños 3D disponibles</span></div>
+      <div class="stat" style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: {{accent}}">+500</span><span style="font-size: 14px; color: #5E5E5E">Diseños láser disponibles</span></div>
+      <div class="stat" style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: {{accent}}">+1.000</span><span style="font-size: 14px; color: #5E5E5E">Clientes satisfechos</span></div>
+      <div class="stat" style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: {{accent}}">2022</span><span style="font-size: 14px; color: #5E5E5E">Est. · PLA+ biodegradable certificado</span></div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" style="background: rgba(241, 237, 230, 0.7)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: clamp(64px, 8vw, 112px)">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-end">
+        <h2 class="reveal-up" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase">Nuestros<br>Servicios</h2>
+        <p style="max-width: 420px; font-size: 18px; color: #3A3A3A">Tecnología y creatividad al servicio de tus proyectos. Presupuesto sin cargo.</p>
+      </div>
+
+      <!-- 01 Impresión 3D -->
+      <article class="reveal" id="s-3d" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+        <div class="zoom para" style="flex: 1 1 460px; border-radius: 20px; aspect-ratio: 4 / 3"><img src="./assets/98b6810471c0de6517701e0d9817170b.jpg" alt="Impresión 3D" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #B33E0E">01 · IMPRESIÓN 3D · PLA+</span>
+          <h3 style="font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -1px; font-weight: 700">Impresión 3D de Alta Calidad</h3>
+          <p style="color: #3A3A3A">Contamos con equipos profesionales para garantizar los mejores resultados en cada pieza. Trabajamos con PLA+ biodegradable, un material resistente, liviano y ecológico.</p>
+          <p style="color: #3A3A3A">Desde pequeños llaveros hasta dioramas detallados, réplicas de personajes o piezas funcionales: si lo podés imaginar, lo podemos imprimir.</p>
+          <ul style="padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; font-size: 15px">
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>+5.000 modelos en biblioteca digital propia</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>PLA+ biodegradable certificado</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Figuras, réplicas y coleccionables</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Accesorios, decoración y souvenirs</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Soportes, organizadores y llaveros</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Diseños personalizados desde archivo</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none">Consultar</a><span style="font-size: 13px; color: #5E5E5E">Envíos a todo Argentina</span></div>
+        </div>
+      </article>
+
+      <!-- 02 Láser -->
+      <article class="reveal" id="s-laser" style="display: flex; flex-wrap: wrap-reverse; gap: clamp(32px, 5vw, 72px); align-items: center">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #B33E0E">02 · MDF · ACRÍLICO · MADERA</span>
+          <h3 style="font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -1px; font-weight: 700">Corte &amp; Grabado Láser Personalizado</h3>
+          <p style="color: #3A3A3A">Nuestro servicio de corte y grabado láser trabaja sobre MDF, acrílico y madera con precisión milimétrica. Ideal para regalos únicos, eventos y emprendimientos.</p>
+          <p style="color: #3A3A3A">Con más de 500 diseños disponibles o a partir de tu propio arte, creamos piezas que sorprenden por su detalle y calidad.</p>
+          <ul style="padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; font-size: 15px">
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Llaveros y accesorios personalizados</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Lámparas decorativas e iluminadas</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Letreros y cuadros para hogar y locales</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Mesas candy bar y decoración de eventos</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Porta retratos y álbumes especiales</li>
+          </ul>
+          <div><a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none">Pedir presupuesto</a></div>
+        </div>
+        <div class="zoom para" style="flex: 1 1 460px; border-radius: 20px; aspect-ratio: 4 / 3"><img src="./assets/b9769c995404036c4859f3073ff76e84.jpg" alt="Corte y Grabado Láser" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+      </article>
+
+      <!-- 03 Gráfico -->
+      <article class="reveal" id="s-grafico" style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+        <div class="zoom para" style="flex: 1 1 460px; border-radius: 20px; aspect-ratio: 4 / 3"><img src="./assets/f9c7b89ff80d6d61a17609e51502812f.jpg" alt="Diseño gráfico y papelería creativa en Villa Gesell" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #B33E0E">03 · GRÁFICA &amp; PAPELERÍA · VILLA GESELL</span>
+          <h3 style="font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; letter-spacing: -1px; font-weight: 700">Diseño Gráfico &amp; Papelería Creativa</h3>
+          <p style="color: #3A3A3A">En Makers &amp; Co hacemos diseño gráfico profesional en Villa Gesell para emprendimientos, marcas y comercios. Desde una tarjeta de presentación hasta una identidad visual completa — cada pieza diseñada para que tu marca se vea tan seria como es.</p>
+          <p style="color: #3A3A3A">También diseñamos agendas docentes personalizadas para maestros y profesores, con secciones de calificaciones, asistencias, planner mensual y calendario anual. Todo a pedido, todo con tu estilo.</p>
+          <ul style="padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; font-size: 15px">
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Tarjetas de presentación profesionales</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Stickers y etiquetas personalizadas</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Packaging para productos y marcas</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Identidad visual completa para tu emprendimiento</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Agendas docentes 2026 y perpetuas</li>
+            <li style="display: flex; gap: 10px"><span style="color: #B33E0E" aria-hidden="true">—</span>Primera consulta sin cargo</li>
+          </ul>
+          <div><a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none">Consultar diseño gráfico</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 Diseño web: banda oscura -->
+  <section id="s-web" style="background: #0B0B0B; color: #F4F1EC; position: relative; overflow: hidden">
+    <div class="webgrid" aria-hidden="true"></div>
+    <div class="floaty" aria-hidden="true" style="position: absolute; right: -200px; top: -240px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(232,84,28,0.35) 0%, rgba(232,84,28,0) 65%)"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #FF8A5B">04 · DISEÑO WEB · VILLA GESELL</span>
+          <h2 class="reveal-up" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase">Diseño Web<br>Profesional</h2>
+          <p style="color: #C9C4BC; max-width: 620px">¿Necesitás diseño web en Villa Gesell? En Makers &amp; Co creamos sitios web y landing pages profesionales para emprendedores, comercios y marcas de Villa Gesell y toda Argentina. Tu página web lista para vender, optimizada para Google y adaptada a cualquier celular.</p>
+          <p style="color: #C9C4BC; max-width: 620px">A diferencia de otras agencias de diseño web en Villa Gesell, nosotros somos un estudio local — te atendemos en persona, conocemos el mercado gesellino y entregamos en días, no en meses.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="pill pill-light" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #0B0B0B; font-weight: 600; text-decoration: none">Quiero mi sitio web</a>
+            <a href="#contacto" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 12px; color: #F4F1EC; font-weight: 600">Ver precios →</a>
+          </div>
+        </div>
+        <ul style="flex: 1 1 340px; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #2A2A2A">
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">Landing pages</strong> <span style="color: #9C978F">para negocios locales de Villa Gesell</span></li>
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">Sitios web completos</strong> <span style="color: #9C978F">con catálogo de productos y servicios</span></li>
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">100% mobile-first</strong> <span style="color: #9C978F">— diseñado primero para el celular</span></li>
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">SEO incluido</strong> <span style="color: #9C978F">— optimizado para aparecer en Google</span></li>
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">WhatsApp e Instagram</strong> <span style="color: #9C978F">integrados desde el primer día</span></li>
+          <li style="padding: 16px 0; border-bottom: 1px solid #2A2A2A"><strong style="font-weight: 600">Sin mensualidades</strong> <span style="color: #9C978F">— pagás una vez, es tuyo para siempre</span></li>
+        </ul>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h3 style="font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.8px; font-weight: 700">Sitios Web Realizados</h3>
+        <p style="color: #9C978F">Cada sitio diseñado a medida — desde cero, con identidad propia y optimizado para Google.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+        <article class="reveal lift-dark" style="display: flex; flex-direction: column; gap: 18px; padding: 16px; border-radius: 20px; background: #161616; border: 1px solid #262626">
+          <div style="border-radius: 12px; overflow: hidden; border: 1px solid #2A2A2A">
+            <div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #1F1F1F"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9C978F">estudiojuridicogaldi.com.ar</span></div>
+            <div class="zoom" style="aspect-ratio: 16 / 9"><img src="./assets/a72c54bb399131551c527ea8850a9ac5.jpg" alt="Screenshot Estudio Jurídico Galdi" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 6px 6px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #FF8A5B">ESTUDIO DE ABOGADOS</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 700">Estudio Jurídico Galdi</span><a href="https://estudiojuridicogaldi.com.ar" style="color: #F4F1EC; font-size: 14px; font-weight: 600; white-space: nowrap">Ver sitio →</a></div>
+            <p style="color: #C9C4BC; font-size: 15px">Rediseño completo del sitio web. Identidad visual, secciones de práctica, formulario de consulta y optimización SEO.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #C9C4BC"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">Diseño Web</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">SEO</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">Mobile-first</span></div>
+          </div>
+        </article>
+        <article class="reveal lift-dark" style="display: flex; flex-direction: column; gap: 18px; padding: 16px; border-radius: 20px; background: #161616; border: 1px solid #262626">
+          <div style="border-radius: 12px; overflow: hidden; border: 1px solid #2A2A2A">
+            <div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #1F1F1F"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3A3A"></span><span style="margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9C978F">capa8electronica.com.ar</span></div>
+            <div class="zoom" style="aspect-ratio: 16 / 9"><img src="./assets/18dc1bac2f1d6c84ace3aa4532a29a63.jpg" alt="Screenshot Capa 8 Electronica" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 6px 6px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #FF8A5B">REPARACIÓN ELECTRÓNICA</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 700">Capa 8 Electronica</span><a href="https://capa8electronica.com.ar" style="color: #F4F1EC; font-size: 14px; font-weight: 600; white-space: nowrap">Ver sitio →</a></div>
+            <p style="color: #C9C4BC; font-size: 15px">Creación desde cero del sitio web. Servicios de reparación, sección de clientes, integración WhatsApp y diseño técnico moderno.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #C9C4BC"><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">Diseño Web</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">Desde cero</span><span style="padding: 4px 10px; border-radius: 999px; border: 1px solid #333">WhatsApp</span></div>
+          </div>
+        </article>
+      </div>
+      <p style="font-size: 14px; color: #9C978F">Estudio de diseño web en Villa Gesell — atendemos de forma presencial y online. Envíos de archivos y entregas digitales a todo el país.</p>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria" style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 36px">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+        <h2 class="reveal-up" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase">Nuestro Estudio<br>en Imágenes</h2>
+        <p style="color: #3A3A3A">Recorrés nuestra galería para conocernos y ver algunos de nuestros trabajos y producciones. Cada pieza es el resultado de dedicación y pasión por los detalles.</p>
+      </div>
+      <div role="group" aria-label="Filtrar galería" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+          <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+      <sc-for list="{{shots}}" as="s" hint-placeholder-count="10">
+        <figure class="reveal shot" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+          <div class="zoom" style="border-radius: 16px; aspect-ratio: 1 / 1; background: #ECE8E1"><img src="{{ s.src }}" alt="{{ s.alt }}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+          <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">{{ s.tag }}</span><span style="font-size: 15px; font-weight: 600">{{ s.title }}</span></figcaption>
+        </figure>
+      </sc-for>
+    </div>
+    <div><a class="pill pill-line" href="https://instagram.com/makersvg" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #161616; color: #161616; font-weight: 600; text-decoration: none">Ver más en @makersvg</a></div>
+  </section>
+
+  <!-- Sobre nosotros -->
+  <section id="nosotros" style="background: rgba(241, 237, 230, 0.7)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: center">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #B33E0E">EMPRESA · EST. 2022</span>
+          <h2 class="reveal-up" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase">Sobre<br>Nosotros</h2>
+          <p style="color: #3A3A3A; font-size: 18px">Makers &amp; Co nació en 2022 en Villa Gesell con una misión clara: llevar la fabricación digital al alcance de todos. Somos un estudio creativo especializado en impresión 3D, corte láser, papelería y diseño web.</p>
+          <p style="color: #3A3A3A">Cada proyecto es único, cada detalle importa. Trabajamos con emprendedores, marcas y particulares que buscan dar vida a sus ideas con calidad, creatividad y compromiso.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a class="pill pill-dark" href="#servicios" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none">Ver servicios</a>
+            <a class="pill pill-line" href="#contacto" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #161616; color: #161616; font-weight: 600; text-decoration: none">Escribinos</a>
+          </div>
+        </div>
+        <div class="zoom para" style="flex: 1 1 460px; border-radius: 20px; aspect-ratio: 3 / 2"><img src="./assets/80577edbe823e2007bfc76601d34a1ff.jpg" alt="Makers &amp; Co – Estudio de fabricación digital" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+        <div class="reveal lift" style="display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; background: #FAF8F5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B33E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+          <div><div style="font-weight: 600">Todos los medios de pago</div><div style="font-size: 14px; color: #5E5E5E">MercadoPago · Tarjetas · Transferencias</div></div>
+        </div>
+        <div class="reveal lift" style="display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; background: #FAF8F5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B33E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>
+          <div><div style="font-weight: 600">Mercado Envíos</div><div style="font-size: 14px; color: #5E5E5E">Enviamos a todo el país</div></div>
+        </div>
+        <div class="reveal lift" style="display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; background: #FAF8F5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B33E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <div><div style="font-weight: 600">Retiro en local</div><div style="font-size: 14px; color: #5E5E5E">Villa Gesell, Buenos Aires</div></div>
+        </div>
+        <div class="reveal lift" style="display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; background: #FAF8F5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B33E0E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+          <div><div style="font-weight: 600">Atención personalizada</div><div style="font-size: 14px; color: #5E5E5E">Respondemos rápido</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 48px)">
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: flex-start">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <h2 class="reveal-up" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; text-transform: uppercase">Hablemos de<br>tu <span style="color: {{accent}}">Proyecto</span></h2>
+        <p style="color: #3A3A3A; font-size: 18px">Completá el formulario o escribinos directamente al WhatsApp. Respondemos rápido.</p>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; border-top: 1px solid #E6E1D9; padding-top: 24px">
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">WHATSAPP</dt><dd style="margin: 4px 0 0; font-weight: 600">+54 11 5565-8622</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">INSTAGRAM</dt><dd style="margin: 4px 0 0; font-weight: 600">@makersvg</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">UBICACIÓN</dt><dd style="margin: 4px 0 0; font-weight: 600">Villa Gesell, Buenos Aires, Argentina</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">HORARIOS DE ATENCIÓN</dt><dd style="margin: 4px 0 0; font-weight: 600">Lunes a Sábado · 9:00 a 19:00 hs</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #B33E0E">ENVÍOS</dt><dd style="margin: 4px 0 0; font-weight: 600">Mercado Envíos · Todo el país</dd></div>
+        </dl>
+        <div><a class="pill pill-dark" href="https://wa.me/541155658622" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>Escribir por WhatsApp</a></div>
+      </div>
+
+      <form class="reveal" onSubmit="{{ submit }}" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: #FFFFFF; border: 1px solid #E6E1D9; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.06)">
+        <h3 style="font-size: 24px; letter-spacing: -0.5px; font-weight: 700">Enviar consulta</h3>
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <p role="status" style="padding: 14px 16px; border-radius: 12px; background: #FDEDE5; color: #7A2A08; font-weight: 500">¡Gracias! Recibimos tu consulta y te respondemos rápido.</p>
+        </sc-if>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nombre *<input class="field" type="text" name="nombre" required="" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #CFC8BD; background: #FFFFFF; font: inherit; font-weight: 400; font-size: 16px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email *<input class="field" type="email" name="email" required="" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #CFC8BD; background: #FFFFFF; font: inherit; font-weight: 400; font-size: 16px"></label>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Teléfono / WhatsApp<input class="field" type="tel" name="telefono" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #CFC8BD; background: #FFFFFF; font: inherit; font-weight: 400; font-size: 16px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Servicio de interés *
+            <select class="field" name="servicio" required="" style="min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #CFC8BD; background: #FFFFFF; font: inherit; font-weight: 400; font-size: 16px">
+              <option value="">Seleccioná un servicio…</option>
+              <option>Impresión 3D</option>
+              <option>Corte y Grabado Láser</option>
+              <option>Papelería y Diseño Gráfico</option>
+              <option>Diseño de Sitio Web</option>
+              <option>Otro</option>
+            </select>
+          </label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mensaje *<textarea class="field" name="mensaje" required="" rows="5" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #CFC8BD; background: #FFFFFF; font: inherit; font-weight: 400; font-size: 16px; resize: vertical"></textarea></label>
+        <button type="submit" class="pill pill-dark" style="align-self: flex-start; min-height: 52px; padding: 0 32px; border: 0; border-radius: 999px; background: #161616; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Enviar consulta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #0B0B0B; color: #C9C4BC">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 48px) 32px; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+        <div style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 12px"><img src="./assets/853d445e5e2eba75171bf05289b2f741.png" alt="Makers &amp; Co" style="width: 44px; height: 44px; object-fit: contain"><span style="font-weight: 700; font-size: 18px; color: #F4F1EC">Makers <span style="color: #FF8A5B">&amp;</span> Co.</span></div>
+          <p style="font-size: 15px; color: #F4F1EC">“Donde tus ideas cobran vida”</p>
+          <p style="font-size: 14px">Estudio de fabricación digital en Villa Gesell. Impresión 3D, corte láser, papelería creativa y diseño web. Desde 2022.</p>
+        </div>
+        <nav aria-label="Servicios" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #FF8A5B">SERVICIOS</span><a href="#s-3d" style="color: #C9C4BC; text-decoration: none">Impresión 3D</a><a href="#s-laser" style="color: #C9C4BC; text-decoration: none">Corte Láser</a><a href="#s-grafico" style="color: #C9C4BC; text-decoration: none">Papelería &amp; Diseño</a><a href="#s-web" style="color: #C9C4BC; text-decoration: none">Sitios Web</a></nav>
+        <nav aria-label="Empresa" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #FF8A5B">EMPRESA</span><a href="#nosotros" style="color: #C9C4BC; text-decoration: none">Sobre Nosotros</a><a href="#galeria" style="color: #C9C4BC; text-decoration: none">Galería</a><a href="#contacto" style="color: #C9C4BC; text-decoration: none">Contacto</a><a href="#hero" style="color: #C9C4BC; text-decoration: none">Home</a></nav>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #FF8A5B">CONTACTO</span><span>+54 11 5565-8622</span><span>@makersvg</span><span>Villa Gesell, Buenos Aires, Argentina</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 24px; border-top: 1px solid #262626; font-size: 13px; color: #9C978F">
+        <span>© 2026 Makers &amp; Co · Villa Gesell, Argentina · Est. 2022</span>
+        <span>Empresa hermana: <a href="https://capa8electronica.com.ar" style="color: #F4F1EC">Capa 8 Electronica</a> · Reparación de electrónica, PC, armado de redes y CCTV · @capa8.electronica</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/541155658622" aria-label="Escribinos por WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 20; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #0B0B0B; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.18)">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path><path d="M9 9.5c.3 1.8 1.8 3.6 3.6 4.2l1.2-1 1.7.8-.5 1.5c-3 .3-6.5-2.9-6.6-6l1.4-.6.9 1.5z"></path></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E8541C","options":["#E8541C","#F08A24","#D7263D","#161616"]},"$preview":{"width":1440,"height":8200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'todo', sent: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#E8541C';
+    const all = [
+      { src: './assets/9af08dd99b53263698938613b104a02e.jpg', alt: 'Casco Senna impreso en 3D', tag: 'IMPRESIÓN 3D', title: 'Casco Senna', cat: '3d' },
+      { src: './assets/e0159be06ff5c0067e148492a4fb90c9.jpg', alt: 'Silla de barbero en MDF cortada con láser', tag: 'CORTE LÁSER', title: 'Silla de barbero', cat: 'laser' },
+      { src: './assets/7325daf7924405d029b64cd386e60901.jpg', alt: 'Figura de Yoda impresa en 3D', tag: 'IMPRESIÓN 3D', title: 'Yoda', cat: '3d' },
+      { src: './assets/cea6c79c4f6c78b237e836cf00282317.jpg', alt: 'Reloj París grabado con láser', tag: 'GRABADO LÁSER', title: 'Reloj France', cat: 'laser' },
+      { src: './assets/13123b96922c0cb9444f4f774ea070a6.jpg', alt: 'Figura coleccionable impresa en 3D', tag: 'IMPRESIÓN 3D', title: 'Figura coleccionable', cat: '3d' },
+      { src: './assets/84669592ef728be45c2cdf5b18aaf8c6.jpg', alt: 'Silueta de F1 para pared', tag: 'CORTE LÁSER', title: 'F1 de pared', cat: 'laser' },
+      { src: './assets/6fc42c3c154e1fed64f5c056a2b684a8.jpg', alt: 'Candelabro decorativo calado', tag: 'CORTE LÁSER', title: 'Candelabro', cat: 'laser' },
+      { src: './assets/3ed4250e98d6a06ee08ff2c5c1b240ae.jpg', alt: 'Árbol familiar en madera y acrílico', tag: 'MADERA &amp; ACRÍLICO', title: 'Árbol Family', cat: 'laser' },
+      { src: './assets/98b6810471c0de6517701e0d9817170b.jpg', alt: 'Impresora 3D trabajando', tag: 'EL ESTUDIO', title: 'Impresión en curso', cat: '3d' },
+      { src: './assets/b9769c995404036c4859f3073ff76e84.jpg', alt: 'Corte láser sobre MDF', tag: 'EL ESTUDIO', title: 'Láser sobre MDF', cat: 'laser' }
+    ].map((s) => ({ ...s, tag: s.tag.replace('&amp;', '&') }));
+    const defs = [ { id: 'todo', label: 'Todo' }, { id: '3d', label: 'Impresión 3D' }, { id: 'laser', label: 'Láser' } ];
+    const base = 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ';
+    const filters = defs.map((d) => {
+      const on = this.state.filter === d.id;
+      return {
+        label: d.label,
+        pressed: on ? 'true' : 'false',
+        style: base + (on ? 'background: #161616; color: #FFFFFF; border: 1.5px solid #161616' : 'background: transparent; color: #161616; border: 1.5px solid #CFC8BD'),
+        pick: () => this.setState({ filter: d.id })
+      };
+    });
+    const shots = this.state.filter === 'todo' ? all : all.filter((s) => s.cat === this.state.filter);
+    return {
+      accent,
+      filters,
+      shots,
+      sent: this.state.sent,
+      glow: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        e.currentTarget.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      },
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
